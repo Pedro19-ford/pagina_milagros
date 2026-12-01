@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Yi Envíos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Concepto: panel logístico. Banda azul marino con el eslogan y una tabla de “cuánto pesa un metro cúbico” según el modo; el resto son secciones de trabajo (calculadora, fórmulas, comparación). */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --ink:#0f2a4a; --muted:#52647a; --line:#d9e1ea;
+  --hdr-bg:#0f2a4a; --hdr-fg:#ffffff; --hdr-muted:#b7c6d8;
+  --accent:#f08a1c; --accent-ink:#a24d00; --on-accent:#0f2a4a;
+  --hi:#fff1de; --good:#18714a; --bad:#b3261e; --field:#ffffff;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08162a; --surface:#102540; --ink:#e8eef6; --muted:#9db0c6; --line:#27425f;
+    --hdr-bg:#0b1e35; --hdr-fg:#ffffff; --hdr-muted:#9db0c6;
+    --accent:#ff9a3d; --accent-ink:#ffb066; --on-accent:#0b1e35;
+    --hi:#35260f; --good:#5fd39a; --bad:#ff8a80; --field:#0b1e35; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08162a; --surface:#102540; --ink:#e8eef6; --muted:#9db0c6; --line:#27425f;
+  --hdr-bg:#0b1e35; --hdr-fg:#ffffff; --hdr-muted:#9db0c6;
+  --accent:#ff9a3d; --accent-ink:#ffb066; --on-accent:#0b1e35;
+  --hi:#35260f; --good:#5fd39a; --bad:#ff8a80; --field:#0b1e35; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr-bg);z-index:30}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.55rem,3.2vw,2.1rem);letter-spacing:-.01em}
+h3{font-size:1.1rem}
+p{margin:0}
+a{color:var(--accent-ink)}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent-ink)}
+section{padding-block:56px}
+.lead{color:var(--muted);max-width:62ch;margin-top:10px}
+.sec-head{display:grid;gap:6px;margin-bottom:28px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--hdr-bg);color:var(--hdr-fg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--hdr-fg)}
+.brand b{font-family:var(--font-display);font-size:1.3rem;letter-spacing:-.01em}
+.brand b i{font-style:normal;color:var(--accent)}
+.brand small{display:block;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hdr-muted);margin-top:-2px}
+nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--hdr-muted);text-decoration:none;font-size:.9rem;font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--hdr-fg)}
+@media (max-width:820px){nav a:not(.keep){display:none}}
+
+/* hero */
+.hero{background:var(--hdr-bg);color:var(--hdr-fg);padding-block:56px 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{color:var(--hdr-muted);margin-top:16px;max-width:52ch;font-size:1.05rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:2px solid transparent;font:600 .95rem var(--font-body);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{border-color:#ffffff55;color:var(--hdr-fg);background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.m3{background:#ffffff10;border:1px solid #ffffff26;border-radius:14px;padding:22px}
+.m3 h2{font-size:1.05rem;color:var(--hdr-fg)}
+.m3 p.n{color:var(--hdr-muted);font-size:.86rem;margin-top:4px}
+.m3 ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.m3 li{display:grid;grid-template-columns:30px 1fr;gap:4px 12px;align-items:center}
+.m3 li svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.m3 .row{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
+.m3 .row b{font-variant-numeric:tabular-nums}
+.m3 .bar{grid-column:2;height:8px;border-radius:4px;background:#ffffff1c;overflow:hidden}
+.m3 .bar span{display:block;height:100%;background:var(--accent);border-radius:4px}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+
+/* servicios */
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.card h3{margin-bottom:6px}
+.card p{color:var(--muted);font-size:.94rem}
+.card .tag{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:8px;display:block}
+
+/* calculadora */
+#calculadora{background:var(--surface);border-block:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+form.panel{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+label{display:grid;gap:5px;font-size:.84rem;font-weight:600;color:var(--muted)}
+input,select{font:500 1rem var(--font-body);color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%;min-width:0}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:.8rem;color:var(--muted)}
+.tag-ex{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--hi);color:var(--accent-ink);padding:2px 8px;border-radius:99px}
+.say{background:var(--hi);border-radius:10px;padding:14px 16px;font-size:.98rem}
+.say b{font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.win td{background:var(--hi)}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.vol{border-color:var(--accent);color:var(--accent-ink)}
+.bars{display:grid;gap:10px;margin-top:4px}
+.bars .b{display:grid;grid-template-columns:120px 1fr 80px;gap:10px;align-items:center;font-size:.88rem}
+.bars .track{height:14px;border-radius:7px;background:var(--line);position:relative;overflow:hidden}
+.bars .fill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:7px}
+.bars .real{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{font-size:.8rem;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--accent);vertical-align:-1px;margin-right:5px}
+.legend i.r{width:3px;height:12px;background:var(--ink);border-radius:0;margin-right:7px}
+.stack{display:grid;gap:16px}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;counter-reset:s}
+.steps .card{position:relative;padding-top:46px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:14px;left:20px;font:700 1.1rem var(--font-display);color:var(--accent-ink)}
+code.f{font:600 .92rem ui-monospace,Menlo,Consolas,monospace;background:var(--hi);padding:2px 7px;border-radius:5px;color:var(--ink)}
+
+/* comparación */
+.src{font-size:.82rem;color:var(--muted);margin-top:12px}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:14px 16px;border-radius:0 10px 10px 0;font-size:.94rem;color:var(--muted)}
+.note b{color:var(--ink)}
+
+/* rastreo */
+.track-box{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:900px){.track-box{grid-template-columns:1fr}}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding-bottom:18px;position:relative}
+.tl li::before{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .dot{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);background:var(--surface);margin-top:2px}
+.tl li.done .dot{background:var(--good);border-color:var(--good)}
+.tl li.now .dot{border-color:var(--accent);background:var(--accent)}
+.tl b{display:block}
+.tl span{color:var(--muted);font-size:.88rem}
+
+/* nosotros */
+.vals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vals span{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-weight:600;font-size:.9rem}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+
+footer{background:var(--hdr-bg);color:var(--hdr-muted);padding-block:34px;font-size:.9rem}
+footer .wrap{display:grid;gap:10px}
+footer b{color:var(--hdr-fg);font-family:var(--font-display);font-size:1.1rem}
+.msg{margin-top:4px;font-size:.92rem;color:var(--good);font-weight:600}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Yi Envíos, inicio">
+      <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="22" cy="26" r="15" stroke="#ffffff" stroke-width="2.4"/>
+        <ellipse cx="22" cy="26" rx="6.5" ry="15" stroke="#ffffff" stroke-width="1.6" opacity=".7"/>
+        <path d="M7 26h30M10 17.5h24M10 34.5h24" stroke="#ffffff" stroke-width="1.4" opacity=".55"/>
+        <path d="M4 37C16 40 36 31 43 12" stroke="#f08a1c" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M43 6l5 9-9-1z" fill="#f08a1c"/>
+      </svg>
+      <span><b>Yi <i>Envíos</i></b><small>Logística · Transporte · Comercio internacional</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#calculadora" class="keep">Calculadora</a>
+      <a href="#como-se-cobra">Cómo se cobra</a>
+      <a href="#comparacion">Comparación</a>
+      <a href="#rastreo">Rastreo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="color:var(--accent)">Panamá · Envíos internacionales</p>
+      <h1 style="margin-top:12px">Conectamos destinos, <em>generamos oportunidades.</em></h1>
+      <p class="sub">Tus envíos no conocen fronteras. Antes de enviar, calcula cuánto se cobra tu carga por avión, barco o camión, porque en logística se paga el mayor entre lo que pesa y lo que ocupa.</p>
+      <div class="cta">
+        <a class="btn primary" href="#calculadora">Calcular mi envío</a>
+        <a class="btn ghost" href="#como-se-cobra">Cómo se cobra el peso</a>
+      </div>
+    </div>
+    <div class="m3">
+      <h2>¿Cuánto “pesa” 1 m³ al cobrarlo?</h2>
+      <p class="n">Mismo volumen, tres modos de transporte. Valores de referencia del mercado.</p>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+          <div class="row"><span>Avión</span><b>167 kg</b></div>
+          <div class="bar"><span style="width:16.7%"></span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l4 3.5V16h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <div class="row"><span>Camión</span><b>333 kg</b></div>
+          <div class="bar"><span style="width:33.3%"></span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 5h-13z"/><path d="M6 15v-4h12v4"/><path d="M9 11V7h6v4"/></svg>
+          <div class="row"><span>Barco (LCL)</span><b>1.000 kg</b></div>
+          <div class="bar"><span style="width:100%"></span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Qué hace Yi Envíos</h2>
+      <p class="lead">Cinco servicios para mover paquetes y mercancías entre Panamá, Estados Unidos, Asia y Centroamérica.</p>
+    </div>
+    <div class="grid5">
+      <article class="card"><span class="tag">Aéreo · marítimo</span><h3>Envíos internacionales</h3><p>Paquetes y mercancías entre países por vía aérea o marítima, según la urgencia y el presupuesto.</p></article>
+      <article class="card"><span class="tag">Contenedores · consolidado</span><h3>Carga marítima</h3><p>Carga suelta (LCL) para volúmenes pequeños y contenedor completo (FCL) cuando el volumen lo justifica.</p></article>
+      <article class="card"><span class="tag">Particulares · comercios</span><h3>Paquetería y encomiendas</h3><p>Recepción, clasificación y distribución de paquetes para personas y negocios.</p></article>
+      <article class="card"><span class="tag">Importar · exportar</span><h3>Orientación aduanera</h3><p>Acompañamiento sobre documentos, requisitos y procesos aduaneros, según corresponda.</p></article>
+      <article class="card"><span class="tag">Estado del envío</span><h3>Seguimiento</h3><p>Consulta dónde está tu paquete con su número de guía.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="calculadora">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Calculadora</p>
+      <h2>Peso volumétrico y costo estimado</h2>
+      <p class="lead">Escribe las medidas de tu caja. La calculadora compara el peso real con el volumétrico y muestra cuál se cobra en cada modo de transporte.</p>
+    </div>
+    <div class="calc">
+      <form class="panel" id="f" autocomplete="off" onsubmit="return false">
+        <div><span class="tag-ex">Ejemplo</span> <span class="hint">Cambia los valores por los de tu envío.</span></div>
+        <label for="ruta">Ruta
+          <select id="ruta">
+            <option value="miami">Miami → Panamá</option>
+            <option value="china">China → Panamá</option>
+            <option value="centro">Panamá → Centroamérica (terrestre)</option>
+          </select>
+        </label>
+        <div class="two">
+          <label for="uLen">Medidas en
+            <select id="uLen"><option value="cm">centímetros</option><option value="in">pulgadas</option></select>
+          </label>
+          <label for="uW">Peso en
+            <select id="uW"><option value="kg">kilogramos</option><option value="lb">libras</option></select>
+          </label>
+        </div>
+        <div class="dims">
+          <label for="l">Largo<input id="l" type="number" inputmode="decimal" min="0" step="any" value="60"></label>
+          <label for="a">Ancho<input id="a" type="number" inputmode="decimal" min="0" step="any" value="40"></label>
+          <label for="h">Alto<input id="h" type="number" inputmode="decimal" min="0" step="any" value="40"></label>
+        </div>
+        <div class="two">
+          <label for="p">Peso real por bulto<input id="p" type="number" inputmode="decimal" min="0" step="any" value="12"></label>
+          <label for="q">Bultos<input id="q" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+        </div>
+        <p class="hint">Mide siempre los puntos más largos de la caja, con el empaque puesto.</p>
+      </form>
+
+      <div class="stack" aria-live="polite">
+        <div class="say" id="say"></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Modo</th><th class="num">Peso real</th><th class="num">Volumétrico</th><th class="num">Se cobra</th><th>Cobra por</th><th class="num">Estimado</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div>
+          <div class="bars" id="bars"></div>
+          <div class="legend" style="margin-top:10px"><span><i></i>Peso que se cobra</span><span><i class="r"></i>Peso real</span></div>
+        </div>
+        <p class="hint" id="foot"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-se-cobra">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Peso volumétrico</p>
+      <h2>Cómo se calcula y por qué cambia según el transporte</h2>
+      <p class="lead">Un avión y un barco se llenan de maneras distintas. Por eso cada modo usa un divisor propio para convertir volumen en peso.</p>
+    </div>
+    <div class="steps" style="margin-bottom:28px">
+      <div class="card"><h3>Mide la caja</h3><p>Largo × ancho × alto en centímetros. Si hay varios bultos, multiplica por la cantidad.</p></div>
+      <div class="card"><h3>Divide entre el divisor</h3><p>El resultado en kg es el peso volumétrico: <code class="f">L × A × H ÷ divisor</code></p></div>
+      <div class="card"><h3>Compara con el peso real</h3><p>Pesa la caja en una balanza. Se usa el peso real solo si es mayor que el volumétrico.</p></div>
+      <div class="card"><h3>Se cobra el mayor</h3><p>Ese es el peso cobrable. Sobre él se aplica la tarifa por kilo o por metro cúbico.</p></div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Modo</th><th>Divisor</th><th class="num">1 m³ equivale a</th><th class="num">Ejemplo: caja 60×40×40 cm y 12 kg</th><th>Notas</th></tr></thead>
+        <tbody>
+          <tr><td><b>Aéreo (carga)</b></td><td>÷ 6.000</td><td class="num">≈ 167 kg</td><td class="num">96.000 ÷ 6.000 = <b>16 kg</b></td><td>Estándar de IATA. En pulgadas, ÷ 166 por libra. Algunos operadores usan ÷ 139, que sube el costo cerca de 20 %.</td></tr>
+          <tr><td><b>Courier express</b></td><td>÷ 5.000</td><td class="num">200 kg</td><td class="num">96.000 ÷ 5.000 = <b>19,2 kg</b></td><td>Usado por las empresas de mensajería exprés. Cada una publica su propio divisor.</td></tr>
+          <tr><td><b>Terrestre</b></td><td>÷ 3.000 (frecuente)</td><td class="num">≈ 333 kg</td><td class="num">96.000 ÷ 3.000 = <b>32 kg</b></td><td>No hay estándar único. Hay transportistas que usan 1:2 (500 kg por m³), así que se confirma antes de enviar.</td></tr>
+          <tr><td><b>Marítimo LCL</b></td><td>÷ 1.000</td><td class="num">1.000 kg</td><td class="num">0,096 m³ → <b>96 kg</b></td><td>Se cobra por el mayor entre toneladas y metros cúbicos (W/M). 1 m³ = 1 tonelada.</td></tr>
+          <tr><td><b>Marítimo FCL</b></td><td>No aplica</td><td class="num">—</td><td class="num">Precio por contenedor</td><td>Contenedor de 20' o 40'. Conviene desde unos 13 a 15 m³, según fuentes del sector.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Fuentes: <a href="https://www.dhl.com/pa-es/home/global-forwarding/centro-educativo-para-el-transporte-de-carga/calcular-peso-facturable.html" target="_blank" rel="noopener">DHL Global Forwarding Panamá</a>, <a href="https://www.cslglobe.com/ship-to-panama/" target="_blank" rel="noopener">CSL Globe</a> y <a href="https://www.abgroupshipping.com/blogs/es/calculadora-courier-miami-panama" target="_blank" rel="noopener">AB Group Shipping</a>. Los ejemplos son cálculos propios con esos divisores.</p>
+  </div>
+</section>
+
+<section id="comparacion" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Otras casas logísticas</p>
+      <h2>Cómo cobran los demás</h2>
+      <p class="lead">Tarifas y divisores publicados por empresas que operan con Panamá, consultados en noviembre de 2026. Son de referencia y cambian seguido.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Empresa</th><th>Ruta</th><th>Peso volumétrico</th><th>Tarifa publicada</th></tr></thead>
+        <tbody>
+          <tr><td><b>AirCargoAndMore</b></td><td>Miami, China, Colombia → Panamá</td><td>Aéreo desde Miami: sin peso volumétrico, se factura por peso real</td><td>Miami aéreo: US$ 2,75/lb (1–25 lb), 2,50 (26–50 lb), 2,35 (51+ lb). Marítimo: US$ 10/pie³. China: aéreo US$ 13/lb, marítimo US$ 13,75/pie³. Colombia: US$ 3,50/lb.</td></tr>
+          <tr><td><b>AB Group Shipping</b></td><td>Miami → Panamá</td><td>Aéreo: pulgadas ÷ 166 por libra (≈ 6.000 cm³/kg). Marítimo: pulgadas ÷ 1.728 = pie³</td><td>Aéreo: US$ 235 por caja de 10 kg, puerta a puerta (≈ US$ 23,50/kg). Marítimo: US$ 342 por 2 m³ (≈ US$ 171/m³). Tránsito aéreo de 1 a 3 días hábiles y marítimo de 7 a 15 días.</td></tr>
+          <tr><td><b>CSL Globe</b></td><td>China → Panamá</td><td>Aéreo 1 m³ = 167 kg. Express 1 m³ = 200 kg. LCL 1 m³ = 1.000 kg</td><td>Aéreo: US$ 3,80–6,80/kg. LCL: US$ 120–185/m³. Contenedor 20': US$ 5.753–6.765. Recomiendan reservar 15–30 % más por recargos.</td></tr>
+          <tr><td><b>SINO Shipping</b></td><td>China → Panamá</td><td>No publica divisores</td><td>Aéreo (1.000 kg o más): US$ 17,14/kg. Express: US$ 28,98/kg. LCL: US$ 173,51/m³. Su propia página muestra cifras que no coinciden entre sí.</td></tr>
+          <tr><td><b>DHL Global Forwarding</b></td><td>Internacional</td><td>Aéreo ÷ 6.000. LCL ÷ 1.000. Ferroviario ÷ 3.000. Terrestre: varía por transportista</td><td>Por cotización.</td></tr>
+          <tr><td><b>DSV Panamá</b></td><td>Panamá → Centroamérica</td><td>No publica divisor terrestre</td><td>Por cotización. Salidas semanales: Costa Rica en 2 días, Nicaragua en 3, Honduras y El Salvador en 5, Guatemala en 6.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Fuentes: <a href="https://www.aircargoandmore.com/en/tarifas/" target="_blank" rel="noopener">AirCargoAndMore</a>, <a href="https://www.abgroupshipping.com/blogs/es/calculadora-courier-miami-panama" target="_blank" rel="noopener">AB Group Shipping</a>, <a href="https://www.cslglobe.com/ship-to-panama/" target="_blank" rel="noopener">CSL Globe</a>, <a href="https://es.sino-shipping.com/envio-desde-china-a-panama/" target="_blank" rel="noopener">SINO Shipping</a>, <a href="https://www.dhl.com/pa-es/home/global-forwarding/centro-educativo-para-el-transporte-de-carga/calcular-peso-facturable.html" target="_blank" rel="noopener">DHL</a>, <a href="https://www.dsv.com/es-mx/sobre-dsv/latam/dsv-panama/transporte-de-carga-terrestre" target="_blank" rel="noopener">DSV Panamá</a>. Ninguna tarifa incluye impuestos de importación.</p>
+    <div class="note" style="margin-top:22px">
+      <b>Lo que muestran las cifras.</b> La misma caja puede costar muy distinto según el divisor de cada empresa: una que cobra por peso real y otra que usa ÷ 139 pueden diferir en más del 50 %. La propuesta de Yi Envíos es <b>mostrar siempre el cálculo</b> (medidas, divisor, peso real, peso cobrado) antes de que el cliente pague. Las tarifas finales de Yi Envíos están por definir.
+    </div>
+  </div>
+</section>
+
+<section id="rastreo" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Rastrea tu envío</p>
+      <h2>Seguimiento de paquetes</h2>
+      <p class="lead">Sección demostrativa. Prueba con <b>YI-000123</b> o <b>YI-000456</b>.</p>
+    </div>
+    <div class="track-box">
+      <form class="panel" id="tf" onsubmit="return false">
+        <label for="guia">Número de guía<input id="guia" type="text" value="YI-000123" autocomplete="off"></label>
+        <button class="btn primary" type="submit" id="tbtn">Consultar</button>
+      </form>
+      <div id="tres" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Nosotros</p>
+      <h2>Misión, visión y valores</h2>
+    </div>
+    <div class="two-col">
+      <article class="card"><h3>Misión</h3><p>Brindar servicios de transporte y logística nacional e internacional con soluciones eficientes, seguras y confiables, mediante atención personalizada, procesos organizados y cumplimiento de las normas comerciales y aduaneras.</p></article>
+      <article class="card"><h3>Visión</h3><p>Ser una empresa reconocida en logística y transporte internacional por su excelencia operativa, su innovación tecnológica y su compromiso con los clientes, con presencia en nuevos mercados.</p></article>
+    </div>
+    <div class="vals" aria-label="Valores">
+      <span>Seguridad</span><span>Confianza</span><span>Rapidez</span><span>Compromiso</span><span>Innovación</span><span>Responsabilidad</span>
+    </div>
+    <p class="note" style="margin-top:24px"><b>Nota importante.</b> Para el proyecto académico, Yi Envíos se presenta como una propuesta empresarial. La prestación real de servicios de transporte y gestión aduanera estaría sujeta a las autorizaciones, licencias, requisitos legales y alianzas comerciales que correspondan.</p>
+  </div>
+</section>
+
+<section id="contacto" style="background:var(--surface);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Contacto</p>
+      <h2>Pide una cotización</h2>
+      <p class="lead">Formulario demostrativo: aún no se envía a ningún correo. El WhatsApp, el correo y las redes se agregarán cuando Yi Envíos los tenga.</p>
+    </div>
+    <form class="panel" id="cf" style="max-width:620px" onsubmit="return false">
+      <label for="cn">Nombre<input id="cn" type="text" autocomplete="name"></label>
+      <label for="cc">Correo o WhatsApp<input id="cc" type="text"></label>
+      <div class="two">
+        <label for="co">Origen<input id="co" type="text" placeholder="Ej.: Miami"></label>
+        <label for="cd">Destino<input id="cd" type="text" placeholder="Ej.: Ciudad de Panamá"></label>
+      </div>
+      <label for="cm">Qué quieres enviar<input id="cm" type="text" placeholder="Ej.: 2 cajas de ropa, 24 kg"></label>
+      <button class="btn primary" type="submit">Solicitar cotización</button>
+      <p class="msg" id="cmsg" hidden>Gracias. Esto es una demostración: tu solicitud no se envió a ningún lugar.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Yi Envíos</b>
+    <span>Logística · Transporte · Comercio internacional</span>
+    <span>De aquí para allá, lo que necesitas llegará. · Tu paquete, nuestra prioridad.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n, d){ return n.toLocaleString("de-DE", {minimumFractionDigits:d||0, maximumFractionDigits:d==null?1:d}); };
+  var usd = function(n){ return "US$ " + Math.round(n).toLocaleString("de-DE"); };
+
+  // modos: divisor en cm³ por kg; precio: por kg cobrable (kg) o por m³ (cbm)
+  var MODES = {
+    air:     {name:"Aéreo",           div:6000, unit:"kg"},
+    courier: {name:"Courier express", div:5000, unit:"kg"},
+    ground:  {name:"Terrestre",       div:3000, unit:"kg"},
+    sea:     {name:"Marítimo LCL",    div:1000, unit:"cbm"}
+  };
+  var ROUTES = {
+    miami:  [["air",6.06,23.5,"aéreo"],["sea",171,353,"marítimo"]],
+    china:  [["air",3.8,6.8,"aéreo"],["courier",28.98,28.98,"express"],["sea",120,185,"marítimo"]],
+    centro: [["ground",null,null,"terrestre"]]
+  };
+  var NOTE = {
+    miami:"Miami: aéreo entre US$ 6,06/kg (AirCargoAndMore, por peso real) y US$ 23,50/kg (AB Group, puerta a puerta); marítimo entre US$ 171 y US$ 353 por m³.",
+    china:"China: aéreo US$ 3,80–6,80/kg y LCL US$ 120–185/m³ (CSL Globe); express US$ 28,98/kg (SINO Shipping). Suma 15–30 % por recargos.",
+    centro:"Terrestre a Centroamérica: DSV y otros transportistas cotizan caso por caso. Confirma el divisor con el transportista."
+  };
+
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+
+  function calc(){
+    var inch = $("uLen").value === "in", lb = $("uW").value === "lb";
+    var k = inch ? 2.54 : 1;
+    var l = num("l")*k, a = num("a")*k, h = num("h")*k;
+    var q = Math.max(1, Math.round(num("q")) || 1);
+    var realKg = num("p") * (lb ? 0.45359237 : 1) * q;
+    var cm3 = l*a*h*q;
+    var cbm = cm3/1e6;
+    var route = $("ruta").value;
+    var rows = "", bars = "", best = null, items = [];
+
+    ROUTES[route].forEach(function(r){
+      var m = MODES[r[0]];
+      var vol = cm3 / m.div;
+      var charge = Math.max(realKg, vol);
+      var byVol = vol > realKg;
+      var est;
+      if (r[1] == null) est = "Cotizar";
+      else {
+        var qty = m.unit === "cbm" ? Math.max(cbm, realKg/1000) : charge;
+        var lo = qty*r[1], hi = qty*r[2];
+        est = Math.round(lo) === Math.round(hi) ? "≈ " + usd(lo) : usd(lo) + " – " + usd(hi);
+      }
+      items.push({m:m, vol:vol, charge:charge, byVol:byVol, est:est});
+    });
+    var max = Math.max.apply(null, items.map(function(i){ return i.charge; }).concat([realKg, 1]));
+
+    items.forEach(function(i){
+      rows += "<tr><td><b>" + i.m.name + "</b></td>" +
+        "<td class='num'>" + fmt(realKg) + " kg</td>" +
+        "<td class='num'>" + fmt(i.vol) + " kg</td>" +
+        "<td class='num'><b>" + fmt(i.charge) + " kg</b></td>" +
+        "<td><span class='pill " + (i.byVol ? "vol'>Volumen" : "'>Peso real") + "</span></td>" +
+        "<td class='num'>" + i.est + "</td></tr>";
+      bars += "<div class='b'><span>" + i.m.name + "</span><div class='track'><div class='fill' style='width:" + (i.charge/max*100) + "%'></div><div class='real' style='left:calc(" + (realKg/max*100) + "% - 1px)'></div></div><span class='v'>" + fmt(i.charge) + " kg</span></div>";
+    });
+    $("rows").innerHTML = rows;
+    $("bars").innerHTML = bars;
+
+    var say = $("say");
+    if (!cm3 || !realKg) {
+      say.innerHTML = "Escribe las medidas y el peso para ver el cálculo.";
+    } else {
+      var f = items[0];
+      say.innerHTML = "Tu carga pesa <b>" + fmt(realKg) + " kg</b> y ocupa <b>" + fmt(cbm, 3) + " m³</b>. " +
+        (f.byVol
+          ? "En " + f.m.name.toLowerCase() + " se cobra como <b>" + fmt(f.charge) + " kg</b>, porque ocupa más espacio del que pesa."
+          : "En " + f.m.name.toLowerCase() + " se cobra el peso real, <b>" + fmt(f.charge) + " kg</b>, porque la caja es densa.");
+    }
+    $("foot").textContent = "Estimado de referencia con tarifas publicadas por otras empresas, sin impuestos de importación ni recargos. No es una cotización de Yi Envíos. " + NOTE[route];
+  }
+  ["ruta","uLen","uW","l","a","h","p","q"].forEach(function(id){
+    $(id).addEventListener("input", calc);
+    $(id).addEventListener("change", calc);
+  });
+  calc();
+
+  // rastreo demostrativo
+  var DEMO = {
+    "YI-000123": {title:"Miami → Ciudad de Panamá (marítimo)", ev:[["done","Recibido en bodega de Miami","3 de noviembre"],["done","Consolidado en contenedor","5 de noviembre"],["done","Salió de PortMiami","7 de noviembre"],["now","En tránsito hacia Colón","Llegada estimada: 18 de noviembre"],["","Desaduanamiento y entrega","Pendiente"]]},
+    "YI-000456": {title:"Shanghái → Colón (aéreo)", ev:[["done","Recibido en origen","2 de noviembre"],["done","Despachado en vuelo","4 de noviembre"],["now","Llegó a Tocumen, en revisión aduanera","10 de noviembre"],["","Entrega en Ciudad de Panamá","Pendiente"]]}
+  };
+  function track(){
+    var code = $("guia").value.trim().toUpperCase(), d = DEMO[code], box = $("tres");
+    if (!d) { box.innerHTML = "<div class='note'>No encontramos la guía <b>" + code.replace(/[<>&]/g,"") + "</b>. En esta demostración solo existen YI-000123 y YI-000456.</div>"; return; }
+    box.innerHTML = "<div class='card'><span class='tag'>Guía " + code + "</span><h3 style='margin-bottom:16px'>" + d.title + "</h3><ul class='tl'>" +
+      d.ev.map(function(e){ return "<li class='" + e[0] + "'><span class='dot'></span><div><b>" + e[1] + "</b><span>" + e[2] + "</span></div></li>"; }).join("") + "</ul></div>";
+  }
+  $("tf").addEventListener("submit", track); track();
+
+  $("cf").addEventListener("submit", function(){ $("cmsg").hidden = false; });
+})();
+</script>
+
+</body>
+</html>
